@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوق سوريا - Souq Syria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Tajawal', sans-serif; }
+        html, body { width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
+        body { background-color: #f8fafb; }
+        .text-primary { color: #3EB489; }
+        .bg-primary { background-color: #3EB489; }
+        .border-primary { border-color: #3EB489; }
+        .hover-primary:hover { background-color: #35a377; }
+        .ad-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .ad-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(62, 180, 137, 0.15); }
+        .badge-category { display: inline-block; padding: 4px 12px; border-radius: 20px; background-color: #e0f5f0; color: #3EB489; font-size: 12px; font-weight: 600; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="text-white text-2xl font-bold">ق</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">سوق سوريا</h1>
+                        <p class="text-sm text-gray-500">Souq Syria</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 flex-wrap justify-end">
+                    <a href="post-ad.html" class="bg-primary hover-primary text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition whitespace-nowrap">+ أضف إعلانك</a>
+                    <a href="admin.html" class="border-2 border-gray-300 text-gray-700 px-4 sm:px-6 py-2 rounded-lg font-semibold hover:border-primary hover:text-primary transition whitespace-nowrap">لوحة التحكم</a>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="searchInput" placeholder="ابحث عن إعلانات..." class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-green-100 transition">
+                <button id="searchBtn" class="bg-primary hover-primary text-white px-6 sm:px-8 py-3 rounded-lg font-semibold transition whitespace-nowrap">🔍 بحث</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-white border-b border-gray-200 py-6 sticky top-20 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-lg font-bold text-gray-900 mb-4">التصنيفات</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="all">🏪 الكل</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="سيارات">🚗 سيارات</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="عقارات">🏠 عقارات</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="إلكترونيات">📱 إلكترونيات</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="ملابس">👕 ملابس</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="خدمات">🔧 خدمات</button>
+                <button class="category-btn p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-primary hover:bg-green-50 transition font-semibold text-xs sm:text-sm" data-category="أخرى">📦 أخرى</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12">
+            <div class="bg-white p-4 sm:p-6 rounded-lg border border-gray-200 text-center shadow-sm">
+                <p class="text-2xl sm:text-3xl font-bold text-primary" id="statTotalAds">100</p>
+                <p class="text-gray-600 text-xs sm:text-sm mt-2">إعلان نشط</p>
+            </div>
+            <div class="bg-white p-4 sm:p-6 rounded-lg border border-gray-200 text-center shadow-sm">
+                <p class="text-2xl sm:text-3xl font-bold text-primary">14</p>
+                <p class="text-gray-600 text-xs sm:text-sm mt-2">محافظة سورية</p>
+            </div>
+            <div class="bg-white p-4 sm:p-6 rounded-lg border border-gray-200 text-center shadow-sm">
+                <p class="text-2xl sm:text-3xl font-bold text-primary">7</p>
+                <p class="text-gray-600 text-xs sm:text-sm mt-2">تصنيف رئيسي</p>
+            </div>
+            <div class="hidden md:block bg-white p-4 sm:p-6 rounded-lg border border-gray-200 text-center shadow-sm">
+                <p class="text-2xl sm:text-3xl font-bold text-primary">100%</p>
+                <p class="text-gray-600 text-xs sm:text-sm mt-2">آمن وموثوق</p>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-6">الإعلانات المتاحة</h2>
+            <div id="adsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="col-span-full text-center py-8"><p class="text-gray-500">جاري التحميل...</p></div>
+            </div>
+        </div>
+
+        <div id="noResults" class="hidden text-center py-12">
+            <p class="text-xl sm:text-2xl text-gray-500 font-semibold">لم يتم العثور على إعلانات</p>
+            <p class="text-gray-400 mt-2">جرب تغيير معايير البحث</p>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">سوق سوريا</h3>
+                    <p class="text-gray-400 text-sm">منصة إعلانات موثوقة وآمنة للسوق السوري</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">رقم Sham Cash</h3>
+                    <p class="text-green-400 font-semibold text-base sm:text-lg break-all">3944090300619206</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">التواصل</h3>
+                    <p class="text-gray-400 text-sm break-all">souqsyria.app@gmail.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-500 text-center text-sm">© 2026 سوق سوريا - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

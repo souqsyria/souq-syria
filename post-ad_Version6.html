@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أضف إعلانك - سوق سوريا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Tajawal', sans-serif; }
+        body { background-color: #f8fafb; }
+        .bg-primary { background-color: #3EB489; }
+        .hover-primary:hover { background-color: #35a377; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">ق</span>
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-900">سوق سوريا</h1>
+                </a>
+                <a href="index.html" class="text-gray-600 hover:text-primary transition font-semibold">← العودة</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-lg border border-gray-200 p-8 shadow-sm">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">أضف إعلانك</h2>
+            <p class="text-gray-600 mb-8">ملء النموذج لإضافة إعلان جديد</p>
+
+            <form id="adForm" onsubmit="submitAd(event)">
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">العنوان *</label>
+                    <input type="text" name="title" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-green-100" placeholder="عنوان الإعلان">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">التصنيف *</label>
+                    <select name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-green-100">
+                        <option value="">اختر تصنيف</option>
+                        <option value="سيارات">سيارات</option>
+                        <option value="عقارات">عقارات</option>
+                        <option value="إلكترونيات">إلكترونيات</option>
+                        <option value="ملابس">ملابس</option>
+                        <option value="خدمات">خدمات</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">الوصف *</label>
+                    <textarea name="description" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-green-100" placeholder="وصف الإعلان"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">المحافظة *</label>
+                        <select name="governorate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                            <option value="دمشق">دمشق</option>
+                            <option value="ريف دمشق">ريف دمشق</option>
+                            <option value="حلب">حلب</option>
+                            <option value="اللاذقية">اللاذقية</option>
+                            <option value="طرطوس">طرطوس</option>
+                            <option value="حماة">حماة</option>
+                            <option value="إدلب">إدلب</option>
+                            <option value="حمص">حمص</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">السعر *</label>
+                        <input type="number" name="price" required min="0" class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="السعر">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">اسمك *</label>
+                    <input type="text" name="sellerName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="اسمك">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">WhatsApp *</label>
+                        <input type="text" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="963...">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="flex items-start gap-3">
+                        <input type="checkbox" name="terms" required class="w-5 h-5 text-primary mt-1">
+                        <span class="text-gray-700">أوافق على الشروط والأحكام</span>
+                    </label>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-primary hover-primary text-white px-8 py-3 rounded-lg font-bold transition">✓ نشر الإعلان</button>
+                    <a href="index.html" class="flex-1 border-2 border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold text-center">← الرجوع</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function submitAd(e){
+            e.preventDefault();
+            const formData=new FormData(document.getElementById("adForm"));
+            const newAd={id:Date.now(),title:formData.get("title"),category:formData.get("category"),description:formData.get("description"),price:parseInt(formData.get("price")),governorate:formData.get("governorate"),sellerName:formData.get("sellerName"),whatsapp:formData.get("whatsapp"),email:formData.get("email"),status:"نشط"};
+            const adsData=JSON.parse(localStorage.getItem("adsData"))||[];
+            adsData.push(newAd);
+            localStorage.setItem("adsData",JSON.stringify(adsData));
+            alert("✓ تم نشر إعلانك!");
+            window.location.href="index.html";
+        }
+    </script>
+</body>
+</html>
